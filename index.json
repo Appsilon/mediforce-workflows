@@ -1,0 +1,114 @@
+{
+  "workflows": [
+    {
+      "name": "Workflow Designer",
+      "path": "workflow-designer/workflow-designer.wd.json",
+      "description": "Meta-workflow that designs Mediforce WorkflowDefinitions. Create a new workflow by describing what you want to automate.",
+      "tags": ["meta", "designer"],
+      "builtin": true
+    },
+    {
+      "name": "Cowork Workflow Designer",
+      "path": "workflow-designer/cowork-workflow-designer.wd.json",
+      "description": "Collaborative workflow designer — human and AI build a complete WorkflowDefinition together in a cowork session.",
+      "tags": ["meta", "designer"],
+      "builtin": true
+    },
+    {
+      "name": "Voice Workflow Designer",
+      "path": "workflow-designer/voice-workflow-designer.wd.json",
+      "description": "Voice-powered workflow designer — design a WorkflowDefinition through voice conversation.",
+      "tags": ["meta", "designer"]
+    },
+    {
+      "name": "Workflow Designer 2",
+      "path": "workflow-designer-2/workflow-designer-2.wd.json",
+      "description": "Meta-workflow that turns a natural language idea into a complete Mediforce WorkflowDefinition.",
+      "tags": ["meta", "designer"]
+    },
+    {
+      "name": "Backlog Triage",
+      "path": "backlog-triage/backlog-triage.wd.json",
+      "description": "Fetches open GitHub issues, has an LLM propose initial assignments to humans or AI workflows with priority and rationale, then dispatches actions.",
+      "tags": ["meta", "github"]
+    },
+    {
+      "name": "Community Digest",
+      "path": "community-digest/community-digest.wd.json",
+      "description": "Daily GitHub scan → rank changes → draft Discord posts.",
+      "tags": ["meta", "community"]
+    },
+    {
+      "name": "Community Digest (Sonnet 4.5)",
+      "path": "community-digest/community-digest-sonnet45.wd.json",
+      "description": "Daily GitHub scan → rank changes → draft Discord posts (Claude Sonnet 4.5).",
+      "tags": ["meta", "community"]
+    },
+    {
+      "name": "PR Reviewer — Mediforce",
+      "path": "mediforce-reviewer/pr-reviewer-mediforce.wd.json",
+      "description": "Pick an open PR on Appsilon/mediforce, run the code review skill, and post findings as a GitHub comment.",
+      "tags": ["meta", "code-review"]
+    },
+    {
+      "name": "Landing Zone — CDISCPILOT01",
+      "path": "landing-zone/landing-zone-CDISCPILOT01.wd.json",
+      "description": "Auto-ingest clinical trial data deliveries from CRO SFTP for study CDISCPILOT01.",
+      "tags": ["pharma", "onboarding"]
+    },
+    {
+      "name": "Landing Zone — Demo Uploader",
+      "path": "landing-zone/demo-uploader.wd.json",
+      "description": "Pick a demo scenario from verdict buttons; the seed step calls the demo-console to upload the relevant data package.",
+      "tags": ["pharma", "onboarding"]
+    },
+    {
+      "name": "Media Monitoring",
+      "path": "media-monitoring/media-monitoring.wd.json",
+      "description": "Automated monitoring of pharmaceutical companies in trusted media sources. Collects, filters, and summarises relevant coverage.",
+      "tags": ["pharma", "monitoring"]
+    },
+    {
+      "name": "Protocol to TFL Pipeline",
+      "path": "protocol-to-tfl/protocol-to-tfl.wd.json",
+      "description": "Transform clinical trial protocol documents into production-ready Tables, Figures, and Listings shells.",
+      "tags": ["pharma", "cdisc"]
+    },
+    {
+      "name": "SDTM Rule Migration",
+      "path": "sdtm-rule-migration/sdtm-rule-migration.wd.json",
+      "description": "Verify a CDISC CORE rule against SDTMIG v3.4 using the sdtm-rule and sdtmig-reference MCP servers.",
+      "tags": ["pharma", "cdisc", "sdtm"]
+    },
+    {
+      "name": "TealFlow App Builder",
+      "path": "tealflow/tealflow.wd.json",
+      "description": "Interactively build a Teal Shiny clinical trial app — upload data, define requirements, and generate the app code.",
+      "tags": ["pharma"]
+    },
+    {
+      "name": "Tealflow Module Explorer",
+      "path": "tealflow-cowork/tealflow-cowork.wd.json",
+      "description": "Explore available teal modules via MCP and select which ones to include in a teal app.",
+      "tags": ["pharma"]
+    },
+    {
+      "name": "Daily Weather",
+      "path": "examples/personal-automations/daily-weather.wd.json",
+      "description": "Daily 6am weather forecast. Fetches OpenWeatherMap, formats a summary, and sends it via email.",
+      "tags": ["example"]
+    },
+    {
+      "name": "Execution Summaries API",
+      "path": "examples/personal-automations/execution-summaries-api.wd.json",
+      "description": "Echo webhook payload through HTTP. Reference template for webhook + single http action.",
+      "tags": ["example"]
+    },
+    {
+      "name": "Food Log Proxy",
+      "path": "examples/personal-automations/food-log-proxy.wd.json",
+      "description": "Webhook → http proxy → reshape. Reference template for chained actions and the reshape action kind.",
+      "tags": ["example"]
+    }
+  ]
+}
