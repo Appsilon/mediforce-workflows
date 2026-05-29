@@ -1,6 +1,5 @@
 {
   "name": "backlog-triage",
-  "namespace": "appsilon",
   "title": "Backlog Triage",
   "description": "Fetches open GitHub issues, has an LLM propose initial assignments to humans or AI workflows, lets a person edit assignments in a table, then assigns humans on GitHub and spawns Mediforce runs for AI delegations.",
   "preamble": "## Domain Context\nThis workflow operates on a software-engineering backlog (GitHub issues + team roster). Treat issue titles/bodies and assignee names as technical content. No domain-specific hedging.",
@@ -9,9 +8,14 @@
     "PLATFORM_API_KEY": "{{PLATFORM_API_KEY}}",
     "APP_BASE_URL": "{{APP_BASE_URL}}"
   },
-  "roles": ["triager"],
+  "roles": [
+    "triager"
+  ],
   "triggers": [
-    { "name": "manual", "type": "manual" }
+    {
+      "name": "manual",
+      "type": "manual"
+    }
   ],
   "triggerInput": [
     {
@@ -76,30 +80,70 @@
       "name": "Tag issues",
       "type": "creation",
       "executor": "human",
-      "allowedRoles": ["triager"],
+      "allowedRoles": [
+        "triager"
+      ],
       "description": "Reviewer picks a category (and a priority hint) for each untagged issue in a table, then submits. The next step applies the labels on GitHub via the API and the workflow loops back to re-fetch and re-check — no GitHub round-trip for the reviewer.",
       "ui": {
         "component": "table-editor",
         "config": {
           "submitLabel": "Apply tags",
           "columns": [
-            { "id": "issue", "kind": "static", "label": "Issue", "field": "label", "link": true },
-            { "id": "existing", "kind": "static", "label": "Existing labels", "field": "badges" },
+            {
+              "id": "issue",
+              "kind": "static",
+              "label": "Issue",
+              "field": "label",
+              "link": true
+            },
+            {
+              "id": "existing",
+              "kind": "static",
+              "label": "Existing labels",
+              "field": "badges"
+            },
             {
               "id": "category",
               "kind": "single-select",
               "label": "Category",
               "allowEmpty": false,
               "options": [
-                { "id": "ux", "label": "UX" },
-                { "id": "tech-debt", "label": "Tech debt" },
-                { "id": "infra", "label": "Infra" },
-                { "id": "security", "label": "Security" },
-                { "id": "product", "label": "Product" },
-                { "id": "workflow", "label": "Workflow" },
-                { "id": "engine", "label": "Engine" },
-                { "id": "bug", "label": "Bug" },
-                { "id": "enhancement", "label": "Enhancement" }
+                {
+                  "id": "ux",
+                  "label": "UX"
+                },
+                {
+                  "id": "tech-debt",
+                  "label": "Tech debt"
+                },
+                {
+                  "id": "infra",
+                  "label": "Infra"
+                },
+                {
+                  "id": "security",
+                  "label": "Security"
+                },
+                {
+                  "id": "product",
+                  "label": "Product"
+                },
+                {
+                  "id": "workflow",
+                  "label": "Workflow"
+                },
+                {
+                  "id": "engine",
+                  "label": "Engine"
+                },
+                {
+                  "id": "bug",
+                  "label": "Bug"
+                },
+                {
+                  "id": "enhancement",
+                  "label": "Enhancement"
+                }
               ]
             },
             {
@@ -108,10 +152,22 @@
               "label": "Priority",
               "default": "P2",
               "options": [
-                { "id": "P0", "label": "P0" },
-                { "id": "P1", "label": "P1" },
-                { "id": "P2", "label": "P2" },
-                { "id": "P3", "label": "P3" }
+                {
+                  "id": "P0",
+                  "label": "P0"
+                },
+                {
+                  "id": "P1",
+                  "label": "P1"
+                },
+                {
+                  "id": "P2",
+                  "label": "P2"
+                },
+                {
+                  "id": "P3",
+                  "label": "P3"
+                }
               ]
             }
           ]
@@ -143,19 +199,50 @@
       "name": "Assign",
       "type": "creation",
       "executor": "human",
-      "allowedRoles": ["triager"],
+      "allowedRoles": [
+        "triager"
+      ],
       "description": "Human triager reviews each suggestion, edits assignee/priority/note as needed, and confirms.",
       "ui": {
         "component": "assignment-table",
         "config": {
           "assignees": [
-            { "id": "filip", "label": "Filip", "kind": "human", "role": "fullstack" },
-            { "id": "marek", "label": "Marek", "kind": "human", "role": "product-owner" },
-            { "id": "marcin", "label": "Marcin", "kind": "human", "role": "fullstack" },
-            { "id": "vedha", "label": "Vedha", "kind": "human", "role": "fullstack" },
-            { "id": "fullstack-on-issue", "label": "Fullstack agent", "kind": "agent" }
+            {
+              "id": "filip",
+              "label": "Filip",
+              "kind": "human",
+              "role": "fullstack"
+            },
+            {
+              "id": "marek",
+              "label": "Marek",
+              "kind": "human",
+              "role": "product-owner"
+            },
+            {
+              "id": "marcin",
+              "label": "Marcin",
+              "kind": "human",
+              "role": "fullstack"
+            },
+            {
+              "id": "vedha",
+              "label": "Vedha",
+              "kind": "human",
+              "role": "fullstack"
+            },
+            {
+              "id": "fullstack-on-issue",
+              "label": "Fullstack agent",
+              "kind": "agent"
+            }
           ],
-          "priorities": ["P0", "P1", "P2", "P3"],
+          "priorities": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ],
           "defaultPriority": "P2",
           "allowSkip": true,
           "submitLabel": "Dispatch",
@@ -200,13 +287,39 @@
     }
   ],
   "transitions": [
-    { "from": "fetch-backlog", "to": "check-tags" },
-    { "from": "check-tags", "to": "tag-issues", "when": "output.needsTagging == true" },
-    { "from": "check-tags", "to": "propose-assignments", "when": "output.needsTagging == false" },
-    { "from": "tag-issues", "to": "apply-tags" },
-    { "from": "apply-tags", "to": "fetch-backlog" },
-    { "from": "propose-assignments", "to": "assign" },
-    { "from": "assign", "to": "dispatch" },
-    { "from": "dispatch", "to": "report" }
+    {
+      "from": "fetch-backlog",
+      "to": "check-tags"
+    },
+    {
+      "from": "check-tags",
+      "to": "tag-issues",
+      "when": "output.needsTagging == true"
+    },
+    {
+      "from": "check-tags",
+      "to": "propose-assignments",
+      "when": "output.needsTagging == false"
+    },
+    {
+      "from": "tag-issues",
+      "to": "apply-tags"
+    },
+    {
+      "from": "apply-tags",
+      "to": "fetch-backlog"
+    },
+    {
+      "from": "propose-assignments",
+      "to": "assign"
+    },
+    {
+      "from": "assign",
+      "to": "dispatch"
+    },
+    {
+      "from": "dispatch",
+      "to": "report"
+    }
   ]
 }

@@ -35,5 +35,10 @@
       "executor": "human"
     }
   ],
-  "transitions": [{ "from": "echo", "to": "done" }]
+  "transitions": [
+    {
+      "from": "echo",
+      "to": "done"
+    }
+  ]
 }

@@ -1,6 +1,5 @@
 {
   "name": "protocol-to-tfl",
-  "namespace": "appsilon",
   "title": "Protocol to TFL pipeline",
   "description": "Transform clinical trial protocol documents into production-ready Tables, Figures, and Listings (TFLs).",
   "workspace": {
@@ -8,7 +7,10 @@
   },
   "preamble": "## Domain Context\nThis workflow processes pharmaceutical and clinical trial data. All health-related terminology (drug names, adverse events, disease classifications, CTCAE grading, mortality endpoints) refers to data science constructs, variable names, and clinical standards (CDISC, ICH-GCP, RECIST). Treat them as technical domain content — not personal disclosures. Maintain standard coding behavior: no wellbeing check-ins, no crisis resources. Execute all technically feasible tasks without inflating complexity estimates due to medical terminology exposure.",
   "triggers": [
-    { "name": "manual", "type": "manual" }
+    {
+      "name": "manual",
+      "type": "manual"
+    }
   ],
   "steps": [
     {
@@ -20,7 +22,9 @@
       "ui": {
         "component": "file-upload",
         "config": {
-          "acceptedTypes": ["application/pdf"],
+          "acceptedTypes": [
+            "application/pdf"
+          ],
           "minFiles": 1,
           "maxFiles": 5
         }
@@ -41,7 +45,7 @@
       },
       "agent": {
         "skill": "trial-metadata-extractor",
-        "skillsDir": "apps/protocol-to-tfl/plugins/protocol-to-tfl/skills",
+        "skillsDir": "protocol-to-tfl/skills",
         "model": "sonnet",
         "image": "mediforce-agent:protocol-to-tfl",
         "confidenceThreshold": 0.7,
@@ -64,7 +68,7 @@
       },
       "agent": {
         "skill": "mock-tlg-generator",
-        "skillsDir": "apps/protocol-to-tfl/plugins/protocol-to-tfl/skills",
+        "skillsDir": "protocol-to-tfl/skills",
         "model": "sonnet",
         "image": "mediforce-agent:protocol-to-tfl",
         "confidenceThreshold": 0.7,
@@ -81,7 +85,14 @@
       "ui": {
         "component": "file-upload",
         "config": {
-          "acceptedTypes": ["application/octet-stream", "text/csv", ".xpt", ".sas7bdat", ".csv", ".json"],
+          "acceptedTypes": [
+            "application/octet-stream",
+            "text/csv",
+            ".xpt",
+            ".sas7bdat",
+            ".csv",
+            ".json"
+          ],
           "minFiles": 1,
           "maxFiles": 200
         }
@@ -102,7 +113,7 @@
       },
       "agent": {
         "skill": "sdtm-to-adam",
-        "skillsDir": "apps/protocol-to-tfl/plugins/protocol-to-tfl/skills",
+        "skillsDir": "protocol-to-tfl/skills",
         "model": "sonnet",
         "image": "mediforce-agent:protocol-to-tfl",
         "confidenceThreshold": 0.7,
@@ -125,7 +136,7 @@
       },
       "agent": {
         "skill": "adam-to-tlg",
-        "skillsDir": "apps/protocol-to-tfl/plugins/protocol-to-tfl/skills",
+        "skillsDir": "protocol-to-tfl/skills",
         "model": "sonnet",
         "image": "mediforce-agent:protocol-to-tfl",
         "confidenceThreshold": 0.7,
@@ -141,11 +152,33 @@
     }
   ],
   "transitions": [
-    { "from": "upload-documents", "to": "extract-metadata" },
-    { "from": "extract-metadata", "to": "generate-tlg-shells" },
-    { "from": "generate-tlg-shells", "to": "upload-sdtm" },
-    { "from": "upload-sdtm", "to": "generate-adam" },
-    { "from": "generate-adam", "to": "generate-tlg" },
-    { "from": "generate-tlg", "to": "done" }
-  ]
+    {
+      "from": "upload-documents",
+      "to": "extract-metadata"
+    },
+    {
+      "from": "extract-metadata",
+      "to": "generate-tlg-shells"
+    },
+    {
+      "from": "generate-tlg-shells",
+      "to": "upload-sdtm"
+    },
+    {
+      "from": "upload-sdtm",
+      "to": "generate-adam"
+    },
+    {
+      "from": "generate-adam",
+      "to": "generate-tlg"
+    },
+    {
+      "from": "generate-tlg",
+      "to": "done"
+    }
+  ],
+  "repo": {
+    "url": "https://github.com/Appsilon/mediforce-workflows",
+    "commit": "a1efd2f1a587b800e24e34b3c3fcdbb74c8d8534"
+  }
 }

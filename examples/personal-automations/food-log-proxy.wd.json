@@ -53,7 +53,13 @@
     }
   ],
   "transitions": [
-    { "from": "proxy", "to": "shape" },
-    { "from": "shape", "to": "done" }
+    {
+      "from": "proxy",
+      "to": "shape"
+    },
+    {
+      "from": "shape",
+      "to": "done"
+    }
   ]
 }

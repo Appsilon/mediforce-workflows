@@ -1,6 +1,5 @@
 {
   "name": "landing-zone-CDISCPILOT01",
-  "namespace": "appsilon",
   "title": "Landing Zone — CDISCPILOT01",
   "description": "Auto-ingest clinical trial data deliveries from CRO SFTP for study CDISCPILOT01. Cron polls SFTP, validates against CDISC standards, routes through HITL with agent-drafted rejection notes.",
   "preamble": "## Domain Context\nThis workflow processes pharmaceutical and clinical trial data. All health-related terminology (drug names, adverse events, disease classifications, CTCAE grading, mortality endpoints) refers to data science constructs, variable names, and clinical standards (CDISC SDTM/ADaM, ICH-GCP). Treat them as technical domain content. Maintain standard coding behavior. Execute all technically feasible tasks without inflating complexity estimates due to medical terminology exposure.\n\n## Study\nStudy ID: CDISCPILOT01 — Xanomeline TTS for Alzheimer's Disease (CDISC Pilot 3, n=306). Source data follows SDTM IG 3.4 + ADaM IG 1.3.\n\n## Workflow\nCron polls a CRO SFTP server every minute. When new files appear, runs CDISC CORE rules engine, then a Claude Code agent interprets findings and renders an HTML report. A human reviews the report and chooses one of three paths: accept the delivery (files copied to data/lake/), reject it (an agent drafts a rejection note for the operator to forward to the CRO), or ask the interpreting agent to revise the report.",
@@ -28,10 +27,17 @@
     "DATA_MANAGER_EMAIL": "{{DATA_MANAGER_EMAIL_CDISCPILOT01}}"
   },
   "triggers": [
-    { "name": "manual", "type": "manual" }
+    {
+      "name": "manual",
+      "type": "manual"
+    }
   ],
   "inputForNextRun": [
-    { "stepId": "sftp-poll", "output": "listing", "as": "previousListing" }
+    {
+      "stepId": "sftp-poll",
+      "output": "listing",
+      "as": "previousListing"
+    }
   ],
   "steps": [
     {
@@ -91,7 +97,7 @@
       "description": "Read deterministic classification (clean / minor-fix / recovery / escalate / chaos) from validate-script output and render an HTML report. Does not classify — the rules engine + router_rules.py decide the class. Surfaces script-failure path (chaos) prominently with traceback when present.",
       "agent": {
         "skill": "data-validator",
-        "skillsDir": "apps/landing-zone/plugins/landing-zone/skills",
+        "skillsDir": "landing-zone/skills",
         "model": "haiku",
         "image": "mediforce-landing-zone:latest",
         "confidenceThreshold": 0.7,
@@ -154,7 +160,7 @@
       "description": "Compose a markdown note explaining why the delivery was rejected — what was wrong, what the operator should ask the CRO to fix. Output feeds into the send-rejection-email action step.",
       "agent": {
         "skill": "draft-rejection-note",
-        "skillsDir": "apps/landing-zone/plugins/landing-zone/skills",
+        "skillsDir": "landing-zone/skills",
         "model": "haiku",
         "image": "mediforce-landing-zone:latest",
         "confidenceThreshold": 0.7,
@@ -189,12 +195,16 @@
       "autonomyLevel": "L3",
       "description": "Read findings.json + the existing validation-rules.yaml, propose new study-specific rules to close the gaps the rejected delivery exposed. Pauses for human approval — verdicts: approve (open PR), revise (loop with reviewer comment, e.g. \"no rules needed\").",
       "verdicts": {
-        "approve": { "target": "new-rules-branch" },
-        "revise": { "target": "propose-rules" }
+        "approve": {
+          "target": "new-rules-branch"
+        },
+        "revise": {
+          "target": "propose-rules"
+        }
       },
       "agent": {
         "skill": "propose-rules",
-        "skillsDir": "apps/landing-zone/plugins/landing-zone/skills",
+        "skillsDir": "landing-zone/skills",
         "model": "haiku",
         "image": "mediforce-landing-zone:latest",
         "confidenceThreshold": 0.7,
@@ -224,14 +234,47 @@
     }
   ],
   "transitions": [
-    { "from": "sftp-poll", "to": "no-deliveries", "when": "output.newFiles.length == 0" },
-    { "from": "sftp-poll", "to": "validate-script", "when": "output.newFiles.length > 0" },
-    { "from": "validate-script", "to": "validate-custom" },
-    { "from": "validate-custom", "to": "interpret-validation" },
-    { "from": "interpret-validation", "to": "human-review" },
-    { "from": "accept-delivery", "to": "accepted" },
-    { "from": "draft-rejection-note", "to": "send-rejection-email" },
-    { "from": "send-rejection-email", "to": "propose-rules" },
-    { "from": "new-rules-branch", "to": "rejected-with-note" }
-  ]
+    {
+      "from": "sftp-poll",
+      "to": "no-deliveries",
+      "when": "output.newFiles.length == 0"
+    },
+    {
+      "from": "sftp-poll",
+      "to": "validate-script",
+      "when": "output.newFiles.length > 0"
+    },
+    {
+      "from": "validate-script",
+      "to": "validate-custom"
+    },
+    {
+      "from": "validate-custom",
+      "to": "interpret-validation"
+    },
+    {
+      "from": "interpret-validation",
+      "to": "human-review"
+    },
+    {
+      "from": "accept-delivery",
+      "to": "accepted"
+    },
+    {
+      "from": "draft-rejection-note",
+      "to": "send-rejection-email"
+    },
+    {
+      "from": "send-rejection-email",
+      "to": "propose-rules"
+    },
+    {
+      "from": "new-rules-branch",
+      "to": "rejected-with-note"
+    }
+  ],
+  "repo": {
+    "url": "https://github.com/Appsilon/mediforce-workflows",
+    "commit": "a1efd2f1a587b800e24e34b3c3fcdbb74c8d8534"
+  }
 }

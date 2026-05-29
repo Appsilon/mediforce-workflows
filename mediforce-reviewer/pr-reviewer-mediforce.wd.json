@@ -1,6 +1,5 @@
 {
   "name": "pr-reviewer-mediforce",
-  "namespace": "appsilon",
   "title": "PR Reviewer — Mediforce",
   "description": "Pick an open PR (not draft, no human comments yet) on Appsilon/mediforce, run the code-review skill on the diff, and post the review as a single comment on the PR. Runs every 20 minutes; manual trigger also available.",
   "preamble": "## Context\nThis workflow audits open PRs on the Appsilon/mediforce repository. Steps 1 and 3 use a GitHub-MCP-bound agent (user-to-server OAuth, scoped to the user's installation) to fetch and post on the PR. Step 2 is sandboxed (no GitHub access) and runs the `code-review` skill on the inline diff carried over from step 1.",
@@ -10,8 +9,15 @@
     "ANTHROPIC_BASE_URL": "https://openrouter.ai/api"
   },
   "triggers": [
-    { "name": "poll-prs", "type": "cron", "schedule": "*/20 * * * *" },
-    { "name": "manual", "type": "manual" }
+    {
+      "name": "poll-prs",
+      "type": "cron",
+      "schedule": "*/20 * * * *"
+    },
+    {
+      "name": "manual",
+      "type": "manual"
+    }
   ],
   "steps": [
     {
@@ -79,9 +85,23 @@
     }
   ],
   "transitions": [
-    { "from": "find-pr", "to": "no-pr", "when": "output.found == false" },
-    { "from": "find-pr", "to": "review", "when": "output.found == true" },
-    { "from": "review", "to": "post-comment" },
-    { "from": "post-comment", "to": "done" }
+    {
+      "from": "find-pr",
+      "to": "no-pr",
+      "when": "output.found == false"
+    },
+    {
+      "from": "find-pr",
+      "to": "review",
+      "when": "output.found == true"
+    },
+    {
+      "from": "review",
+      "to": "post-comment"
+    },
+    {
+      "from": "post-comment",
+      "to": "done"
+    }
   ]
 }

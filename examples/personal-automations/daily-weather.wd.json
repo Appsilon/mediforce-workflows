@@ -106,10 +106,25 @@
     }
   ],
   "transitions": [
-    { "from": "fetch-weather", "to": "format" },
-    { "from": "format", "to": "send-email" },
-    { "from": "send-email", "to": "push-pushover" },
-    { "from": "push-pushover", "to": "push-ntfy" },
-    { "from": "push-ntfy", "to": "done" }
+    {
+      "from": "fetch-weather",
+      "to": "format"
+    },
+    {
+      "from": "format",
+      "to": "send-email"
+    },
+    {
+      "from": "send-email",
+      "to": "push-pushover"
+    },
+    {
+      "from": "push-pushover",
+      "to": "push-ntfy"
+    },
+    {
+      "from": "push-ntfy",
+      "to": "done"
+    }
   ]
 }
